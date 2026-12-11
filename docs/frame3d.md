@@ -1,28 +1,45 @@
-# Análise `frame3d` no Estruturalis
+# ESTRUTURALIS | Frame3D
 
-O módulo `frame3d` do Estruturalis permite a análise estrutural de pórticos espaciais, isto é, estruturas compostas por barras tridimensionais com seis graus de liberdade por nó.
+**Three-Dimensional Structural Analysis Engine**
 
-Este documento descreve o funcionamento geral do `frame3d`, suas convenções, arquivos gerados, hipóteses adotadas e limitações atuais.
+## Intellectual Property Notice
 
----
+Copyright © 2026 TUVOQUE.
 
-## 1. Objetivo do módulo `frame3d`
+Frame3D is an original structural analysis technology developed by TUVOQUE as an integral component of the Estruturalis engineering software.
 
-O `frame3d` foi desenvolvido para permitir a análise de estruturas tridimensionais formadas por barras, como:
+The original Frame3D implementation is intellectual property of TUVOQUE, subject to the rights of any third-party contributors and applicable third-party licenses. The underlying mathematical methods are not subject to this claim of ownership.
 
-- pórticos espaciais;
-- vigas tridimensionais;
-- pilares;
-- estruturas com carregamentos em diferentes direções;
-- modelos simplificados de edifícios.
-
-O foco atual do Estruturalis é acadêmico e preliminar, com ênfase inicial em estruturas de concreto armado.
+The open-source distribution of Frame3D is governed by the Apache License, Version 2.0. Open-source licensing does not constitute a transfer of intellectual property ownership.
 
 ---
 
-## 2. Ativando a análise 3D
+## Technical Overview
 
-Para usar o módulo tridimensional, o arquivo JSON do modelo deve conter:
+The `frame3d` module of Estruturalis enables the structural analysis of spatial frames, consisting of three-dimensional structural members with six degrees of freedom per node.
+
+This document describes the general operation of `frame3d`, its conventions, generated output files, adopted assumptions, and current technical limitations.
+
+
+---
+
+## 1. Purpose of the `frame3d` module
+
+`frame3d` was developed to enable the analysis of three-dimensional structures composed of structural members, such as:
+
+- spatial frames;
+- three-dimensional beams;
+- columns;
+- structures subjected to loads in different directions;
+- simplified building models.
+
+Estruturalis currently focuses on academic and preliminary analysis, with an initial emphasis on reinforced concrete structures.
+
+---
+
+## 2. Enabling 3D analysis
+
+To use the three-dimensional module, the model JSON file must contain:
 
 ```json
 {
@@ -30,42 +47,42 @@ Para usar o módulo tridimensional, o arquivo JSON do modelo deve conter:
 }
 ```
 
-Quando `analysis_type` não é informado, o Estruturalis assume, por padrão, análise `frame2d`.
+When `analysis_type` is not specified, Estruturalis defaults to `frame2d` analysis.
 
 ---
 
-## 3. Graus de liberdade por nó
+## 3. Degrees of freedom per node
 
-Em modelos `frame3d`, cada nó possui seis graus de liberdade:
+In `frame3d` models, each node has six degrees of freedom:
 
 ```text
 ux, uy, uz, rx, ry, rz
 ```
 
-Onde:
+Where:
 
-| Grau de liberdade | Significado |
+| Degree of freedom | Description |
 |---|---|
-| `ux` | deslocamento na direção global X |
-| `uy` | deslocamento na direção global Y |
-| `uz` | deslocamento na direção global Z |
-| `rx` | rotação em torno do eixo global X |
-| `ry` | rotação em torno do eixo global Y |
-| `rz` | rotação em torno do eixo global Z |
+| `ux` | displacement along the global X axis |
+| `uy` | displacement along the global Y axis |
+| `uz` | displacement along the global Z axis |
+| `rx` | rotation about the global X axis |
+| `ry` | rotation about the global Y axis |
+| `rz` | rotation about the global Z axis |
 
-Assim, uma estrutura com `n` nós possui:
+Thus, a structure with `n` nodes has:
 
 ```text
-6 × n graus de liberdade
+6 × n degrees of freedom
 ```
 
 ---
 
-## 4. Nós
+## 4. Nodes
 
-Cada nó 3D deve possuir coordenadas `x`, `y` e `z`.
+Each 3D node must have `x`, `y`, and `z` coordinates.
 
-Exemplo:
+Example:
 
 ```json
 {
@@ -78,11 +95,11 @@ Exemplo:
 
 ---
 
-## 5. Elementos
+## 5. Elements
 
-Os elementos `frame3d` são barras espaciais ligando dois nós.
+`frame3d` elements are spatial members connecting two nodes.
 
-Exemplo:
+Example:
 
 ```json
 {
@@ -95,43 +112,43 @@ Exemplo:
 }
 ```
 
-Cada elemento possui 12 graus de liberdade locais:
+Each element has 12 local degrees of freedom:
 
 ```text
-[u, v, w, rx, ry, rz] no nó i
-[u, v, w, rx, ry, rz] no nó j
+[u, v, w, rx, ry, rz] at node i
+[u, v, w, rx, ry, rz] at node j
 ```
 
 ---
 
-## 6. Eixos locais da barra
+## 6. Member local axes
 
-Cada barra possui um sistema local de coordenadas.
+Each member has a local coordinate system.
 
-O eixo local `x` é orientado do nó `i` para o nó `j`.
+The local `x` axis is oriented from node `i` to node `j`.
 
-Os eixos locais `y` e `z` são definidos automaticamente pelo Estruturalis a partir da orientação espacial da barra.
+The local `y` and `z` axes are automatically defined by Estruturalis based on the spatial orientation of the member.
 
-Os esforços internos são apresentados no sistema local da barra.
+Internal forces and moments are reported in the member's local coordinate system.
 
-| Esforço | Significado |
+| Internal force or moment | Description |
 |---|---|
-| `normal` | esforço axial local |
-| `shear_y` | cortante na direção local y |
-| `shear_z` | cortante na direção local z |
-| `torsion` | torção em torno do eixo local x |
-| `moment_y` | momento em torno do eixo local y |
-| `moment_z` | momento em torno do eixo local z |
+| `normal` | local axial force |
+| `shear_y` | shear force along the local y axis |
+| `shear_z` | shear force along the local z axis |
+| `torsion` | torsional moment about the local x axis |
+| `moment_y` | bending moment about the local y axis |
+| `moment_z` | bending moment about the local z axis |
 
-Atenção: em modelos tridimensionais, o sinal e o eixo local de um esforço dependem da orientação da barra.
+Note: in three-dimensional models, the sign and local axis of an internal force or moment depend on the orientation of the member.
 
 ---
 
-## 7. Materiais
+## 7. Materials
 
-O material deve informar, no mínimo, o módulo de elasticidade `E`.
+The material must specify at least the modulus of elasticity `E`.
 
-Exemplo:
+Example:
 
 ```json
 {
@@ -143,14 +160,14 @@ Exemplo:
 }
 ```
 
-| Campo | Significado |
+| Field | Description |
 |---|---|
-| `E` | módulo de elasticidade |
-| `poisson` | coeficiente de Poisson |
-| `G` | módulo de cisalhamento, se informado diretamente |
-| `gamma` | peso específico |
+| `E` | modulus of elasticity |
+| `poisson` | Poisson's ratio |
+| `G` | shear modulus, if specified directly |
+| `gamma` | unit weight |
 
-Se `G` não for informado, mas `poisson` for fornecido, o Estruturalis calcula:
+If `G` is not specified but `poisson` is provided, Estruturalis calculates:
 
 ```text
 G = E / [2 × (1 + poisson)]
@@ -158,19 +175,19 @@ G = E / [2 × (1 + poisson)]
 
 ---
 
-## 8. Seções
+## 8. Cross-sections
 
-Para elementos 3D, a seção pode conter:
+For 3D elements, the cross-section may contain:
 
-| Campo | Significado |
+| Field | Description |
 |---|---|
-| `A` | área da seção |
-| `Iy` | momento de inércia em torno do eixo local y |
-| `Iz` | momento de inércia em torno do eixo local z |
-| `J` | constante de torção |
-| `I` | inércia usada por compatibilidade com modelos 2D |
+| `A` | cross-sectional area |
+| `Iy` | second moment of area about the local y axis |
+| `Iz` | second moment of area about the local z axis |
+| `J` | torsion constant |
+| `I` | second moment of area used for compatibility with 2D models |
 
-Exemplo simplificado:
+Simplified example:
 
 ```json
 {
@@ -185,9 +202,9 @@ Exemplo simplificado:
 
 ---
 
-## 9. Apoios
+## 9. Supports
 
-Em `frame3d`, os apoios podem restringir qualquer um dos seis graus de liberdade:
+In `frame3d`, supports may restrain any of the six degrees of freedom:
 
 ```json
 {
@@ -201,13 +218,13 @@ Em `frame3d`, os apoios podem restringir qualquer um dos seis graus de liberdade
 }
 ```
 
-Um engaste tridimensional restringe todos os graus de liberdade.
+A three-dimensional fixed support restrains all degrees of freedom.
 
 ---
 
-## 10. Cargas nodais
+## 10. Nodal loads
 
-As cargas nodais 3D podem conter forças e momentos:
+3D nodal loads may include forces and moments:
 
 ```json
 {
@@ -221,22 +238,22 @@ As cargas nodais 3D podem conter forças e momentos:
 }
 ```
 
-| Campo | Significado |
+| Field | Description |
 |---|---|
-| `fx` | força na direção global X |
-| `fy` | força na direção global Y |
-| `fz` | força na direção global Z |
-| `mx` | momento em torno do eixo global X |
-| `my` | momento em torno do eixo global Y |
-| `mz` | momento em torno do eixo global Z |
+| `fx` | force along the global X axis |
+| `fy` | force along the global Y axis |
+| `fz` | force along the global Z axis |
+| `mx` | moment about the global X axis |
+| `my` | moment about the global Y axis |
+| `mz` | moment about the global Z axis |
 
 ---
 
-## 11. Cargas distribuídas
+## 11. Distributed loads
 
-As cargas distribuídas podem ser definidas no sistema local ou global.
+Distributed loads may be defined in either the local or global coordinate system.
 
-### 11.1 Carga distribuída local
+### 11.1 Local distributed load
 
 ```json
 {
@@ -248,9 +265,9 @@ As cargas distribuídas podem ser definidas no sistema local ou global.
 }
 ```
 
-Nesse caso, `qx`, `qy` e `qz` são interpretados nos eixos locais da barra.
+In this case, `qx`, `qy`, and `qz` are interpreted along the member's local axes.
 
-### 11.2 Carga distribuída global
+### 11.2 Global distributed load
 
 ```json
 {
@@ -262,15 +279,15 @@ Nesse caso, `qx`, `qy` e `qz` são interpretados nos eixos locais da barra.
 }
 ```
 
-Nesse caso, a carga é informada no sistema global da estrutura e convertida internamente para o sistema local da barra.
+In this case, the load is specified in the global coordinate system of the structure and internally converted to the member's local coordinate system.
 
 ---
 
-## 12. Peso próprio
+## 12. Self-weight
 
-O peso próprio pode ser ativado no JSON do modelo.
+Self-weight may be enabled in the model JSON file.
 
-Exemplo:
+Example:
 
 ```json
 {
@@ -281,24 +298,24 @@ Exemplo:
 }
 ```
 
-Para modelos `frame3d`, o peso próprio é aplicado como carga distribuída global no eixo `Z` negativo:
+For `frame3d` models, self-weight is applied as a global distributed load along the negative `Z` axis:
 
 ```text
 qz = -gamma × A
 ```
 
-| Termo | Significado |
+| Term | Description |
 |---|---|
-| `gamma` | peso específico do material |
-| `A` | área da seção transversal |
+| `gamma` | material unit weight |
+| `A` | cross-sectional area |
 
 ---
 
-## 13. Resultados principais
+## 13. Main results
 
-Após a análise, o Estruturalis gera diversos arquivos na pasta de saída.
+After analysis, Estruturalis generates several files in the output directory.
 
-Os principais são:
+The main files are:
 
 ```text
 resultados.json
@@ -321,11 +338,11 @@ resumo_flechas.txt
 
 ---
 
-## 14. Equilíbrio global 3D
+## 14. Global 3D equilibrium
 
-O Estruturalis calcula o equilíbrio global da estrutura 3D.
+Estruturalis calculates the global equilibrium of the 3D structure.
 
-O resultado aparece em `resultados.json` no campo:
+The result appears in `resultados.json` under the following field:
 
 ```json
 "equilibrium": {
@@ -346,7 +363,7 @@ O resultado aparece em `resultados.json` no campo:
 }
 ```
 
-O status esperado para uma análise consistente é:
+The expected status for a consistent analysis is:
 
 ```text
 OK
@@ -354,11 +371,11 @@ OK
 
 ---
 
-## 15. Envoltória 3D
+## 15. 3D internal force and moment envelope
 
-A envoltória 3D reúne os esforços críticos por elemento.
+The 3D envelope collects the critical internal forces and moments for each element.
 
-Ela considera os seguintes grupos:
+It considers the following groups:
 
 ```text
 normal
@@ -369,18 +386,18 @@ moment_y
 moment_z
 ```
 
-Para cada grupo, são registrados:
+For each group, the following are recorded:
 
 ```text
-valor mínimo
-valor máximo
-maior valor em módulo
-caso responsável
-componente responsável
-elemento responsável
+minimum value
+maximum value
+maximum absolute value
+governing case
+governing component
+governing element
 ```
 
-Arquivos gerados:
+Generated files:
 
 ```text
 envoltoria_3d.json
@@ -390,151 +407,151 @@ resumo_envoltoria_3d.txt
 
 ---
 
-## 16. Deslocamentos e drift
+## 16. Displacements and drift
 
-O relatório de deslocamentos 3D calcula:
+The 3D displacement report calculates:
 
 ```text
-máximo ux
-máximo uy
-máximo uz
-máximo rx
-máximo ry
-máximo rz
-deslocamento horizontal resultante
-deslocamento translacional resultante
-rotação resultante
-drift aproximado por pavimento
+maximum ux
+maximum uy
+maximum uz
+maximum rx
+maximum ry
+maximum rz
+resultant horizontal displacement
+resultant translational displacement
+resultant rotation
+approximate story drift
 ```
 
-Arquivos gerados:
+Generated files:
 
 ```text
 deslocamentos_3d.csv
 resumo_deslocamentos_3d.txt
 ```
 
-O drift é calculado comparando nós com mesmas coordenadas `x,y` em níveis `z` consecutivos.
+Drift is calculated by comparing nodes with identical `x,y` coordinates at consecutive `z` levels.
 
 ---
 
-## 17. Dimensionamento preliminar de vigas 3D
+## 17. Preliminary 3D beam design
 
-O Estruturalis possui uma rotina preliminar de dimensionamento de vigas 3D em concreto armado.
+Estruturalis includes a preliminary design routine for 3D reinforced concrete beams.
 
-Arquivos gerados:
+Generated files:
 
 ```text
 dimensionamento_vigas_3d.csv
 resumo_dimensionamento_vigas_3d.txt
 ```
 
-A rotina:
+The routine:
 
-- identifica elementos classificados como vigas;
-- ignora elementos classificados como pilares;
-- extrai `My` e `Mz` da envoltória 3D;
-- dimensiona flexão simples separada em dois eixos;
-- aplica armadura mínima preliminar;
-- registra avisos e limitações.
+- identifies elements classified as beams;
+- excludes elements classified as columns;
+- extracts `My` and `Mz` from the 3D envelope;
+- performs separate uniaxial bending design about each of the two axes;
+- applies preliminary minimum reinforcement requirements;
+- records warnings and limitations.
 
-Hipóteses atuais:
+Current assumptions:
 
 ```text
-Mz usa h como altura principal da seção
-My usa b como altura resistente secundária
-cortante não é dimensionado
-torção não é dimensionada
-ancoragem não é verificada
-detalhamento não é gerado
+Mz uses h as the primary section depth
+My uses b as the secondary resisting section depth
+shear design is not performed
+torsion design is not performed
+anchorage is not checked
+reinforcement detailing is not generated
 ```
 
-Esta rotina é preliminar e acadêmica.
+This routine is preliminary and intended for academic use.
 
 ---
 
-## 18. Relatório crítico de pilares 3D
+## 18. Critical 3D column report
 
-O Estruturalis também gera um relatório de esforços críticos em pilares 3D.
+Estruturalis also generates a report of critical internal forces and moments in 3D columns.
 
-Arquivos gerados:
+Generated files:
 
 ```text
 pilares_3d.csv
 resumo_pilares_3d.txt
 ```
 
-A rotina:
+The routine:
 
-- identifica elementos predominantemente verticais;
-- classifica esses elementos como pilares;
-- extrai `N`, `Vy`, `Vz`, `T`, `My` e `Mz` da envoltória;
-- aponta os pilares críticos;
-- calcula um índice preliminar de triagem.
+- identifies predominantly vertical elements;
+- classifies these elements as columns;
+- extracts `N`, `Vy`, `Vz`, `T`, `My`, and `Mz` from the envelope;
+- identifies critical columns;
+- calculates a preliminary screening index.
 
-O índice preliminar usado é:
+The preliminary index used is:
 
 ```text
 |N|/Nmax + |My|/Mymax + |Mz|/Mzmax
 ```
 
-Esse índice não é uma verificação normativa. Ele serve apenas para indicar quais pilares merecem atenção primeiro.
+This index is not a design code compliance check. It serves only to identify which columns should receive attention first.
 
 ---
 
-## 19. Memorial integrado 3D
+## 19. Integrated 3D calculation report
 
-O arquivo `memorial_3d.txt` reúne os principais resultados da análise:
+The `memorial_3d.txt` file brings together the main analysis results:
 
 ```text
-dados gerais
-equilíbrio global
-deslocamentos e drift
-envoltória 3D
-dimensionamento preliminar de vigas 3D
-pilares críticos
-arquivos gerados
-limitações técnicas
+general information
+global equilibrium
+displacements and drift
+3D internal force and moment envelope
+preliminary 3D beam design
+critical columns
+generated files
+technical limitations
 ```
 
-Esse memorial é o primeiro arquivo recomendado para leitura após uma análise 3D.
+This report is the recommended first file to review after a 3D analysis.
 
 ---
 
-## 20. Gráficos 3D
+## 20. 3D visualizations
 
-O Estruturalis gera gráficos estáticos:
+Estruturalis generates static graphics:
 
 ```text
 estrutura_3d.png
 deformada_3d.png
 ```
 
-Também gera uma visualização interativa:
+It also generates an interactive visualization:
 
 ```text
 estrutura_3d_interativa.html
 ```
 
-A visualização HTML permite inspecionar a estrutura em 3D no navegador.
+The HTML visualization allows the structure to be inspected in 3D within a web browser.
 
 ---
 
-## 21. Exemplo de execução
+## 21. Execution examples
 
-Para rodar uma viga 3D em balanço:
+To analyze a 3D cantilever beam:
 
 ```bash
 python app/main.py examples/viga_3d_console.json -o results/viga_3d_console
 ```
 
-Para rodar um pórtico 3D simples:
+To analyze a simple 3D frame:
 
 ```bash
 python app/main.py examples/portico_3d_simples.json -o results/portico_3d_simples
 ```
 
-Para rodar a suíte de validação 3D:
+To run the 3D validation suite:
 
 ```bash
 python scripts/validate_frame3d_examples.py
@@ -542,47 +559,47 @@ python scripts/validate_frame3d_examples.py
 
 ---
 
-## 22. Limitações atuais
+## 22. Current limitations
 
-O módulo `frame3d` ainda possui limitações importantes:
+The `frame3d` module still has important limitations:
 
-- não realiza dimensionamento completo de pilares;
-- não verifica interação `N + My + Mz`;
-- não dimensiona cortante em vigas 3D;
-- não dimensiona torção;
-- não gera detalhamento final de armaduras;
-- não substitui softwares profissionais;
-- não substitui verificação por profissional habilitado;
-- ainda está em fase acadêmica/preliminar.
-
----
-
-## 23. Uso recomendado
-
-O `frame3d` deve ser usado atualmente para:
-
-- aprendizado de análise estrutural;
-- estudo de pórticos espaciais;
-- verificação didática de deslocamentos;
-- comparação com soluções conhecidas;
-- geração de relatórios acadêmicos;
-- experimentação computacional.
-
-O uso prático em engenharia exige validação adicional, revisão normativa e conferência por profissional habilitado.
+- does not perform complete column design;
+- does not check `N + My + Mz` interaction;
+- does not perform shear design for 3D beams;
+- does not perform torsion design;
+- does not generate final reinforcement detailing;
+- does not replace professional engineering software;
+- does not replace verification by a qualified professional;
+- remains at an academic and preliminary stage of development.
 
 ---
 
-## 24. Direção futura
+## 23. Recommended use
 
-Próximas evoluções previstas:
+`frame3d` is currently intended for:
 
-- validação adicional contra casos analíticos;
-- documentação normativa;
-- relatório de cortante e torção em vigas 3D;
-- dimensionamento preliminar de pilares;
-- verificação de interação `N + My + Mz`;
-- detalhamento preliminar de armaduras;
-- módulos para lajes, paredes e fundações;
-- empacotamento experimental com PyInstaller;
-- requisitos mínimos de sistema;
-- interface mais amigável.
+- learning structural analysis;
+- studying spatial frames;
+- educational displacement verification;
+- comparison against known solutions;
+- generation of academic reports;
+- computational experimentation.
+
+Practical engineering use requires additional validation, review against applicable design standards, and verification by a qualified professional.
+
+---
+
+## 24. Future development
+
+Planned developments include:
+
+- additional validation against analytical cases;
+- documentation of applicable design standards;
+- shear and torsion reporting for 3D beams;
+- preliminary column design;
+- `N + My + Mz` interaction checks;
+- preliminary reinforcement detailing;
+- modules for slabs, walls, and foundations;
+- experimental packaging with PyInstaller;
+- minimum system requirements;
+- a more user-friendly interface.

@@ -497,7 +497,7 @@ See [AUTHORS.md](AUTHORS.md) for authorship information.
 
 ## License
 
-Estruturalis is open-source software distributed under the **GNU General Public License v3.0**.
+Estruturalis (in its core version) is open-source software distributed under the **APACHE-2.0**.
 
 ---
 

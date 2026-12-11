@@ -67,3 +67,14 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+MOL_MIL_v0.4.md
+MOL_MIL_v1.md
+MCF_v0.2.md
+MAC_v0.2.md
+CRYPTO_PROTOCOL_v1.md
+
+.sec/
+.envs/
+*.pem
+*.key

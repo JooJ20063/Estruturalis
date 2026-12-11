@@ -463,6 +463,8 @@ Breaking changes should be:
 
 Do not add code that executes arbitrary input as Python.
 
+DO not add code that runs, distributes, or facilitates the execution of any type of malware. Such contibutions will be interpreted as deliberate attacks against the project and will be treated accordingly, with immediate rejection, revocation of contributor access where applicable, and reporting to GitHub and the relevant Authorities when warranted. TUVOQUE reserves the right to take appropriate legal action agains individuals or entities responsibel for malicious activities targeting Estruturalis, its Infrastructure or its Users.
+
 Input files should be treated as data.
 
 Structural calculations should fail safely when input is malformed, incomplete or unsupported.
@@ -524,6 +526,8 @@ main
 
 ## Technical Disclaimer
 
-Estruturalis is an academic structural engineering project under active development.
+EStruturalis is a structural analysis and engineering software developed by TUVOQUE and is under active development.
 
-Contributions are welcome, but practical use of generated results requires independent verification and the technical responsibility of a qualified professional.
+Contributors are welcome. All computational results intended for professional or practical engineering applications must be independently verified by a qualified professional. The software does not replace engineering judgment, applicable technical standards, regulatory requirements or professional responsability.
+
+TVUQUE makes no warranties regarding the accuracy, completness, reliability, or suitability of the generated results for any particular engineering application. To the extent permitted by applicable law, responsible for the interpretation, validation, and practical application of such results remain with the user and the responsible engineering professional.

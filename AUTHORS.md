@@ -2,12 +2,12 @@
 
 ## Original Author and Project Maintainer
 
-**José Francisco Nunes Marcondes**
+**TUVOQUE Desenvolvimento Tecnológico**
 
 Estruturalis was created and is currently developed and maintained by:
 
 ```text
-José Francisco Nunes Marcondes
+TUVOQUE Desenvolvimento Tecnológico
 ```
 
 Canonical project identity:
@@ -66,7 +66,7 @@ When citing or referring to the software, the preferred project attribution is:
 
 ```text
 Estruturalis
-José Francisco Nunes Marcondes
+TUVOQUE Desenvolvimento Tecnológico
 ```
 
 Formal citation metadata may be introduced in a future release.
