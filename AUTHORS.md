@@ -77,4 +77,4 @@ Formal citation metadata may be introduced in a future release.
 
 Authorship and contribution attribution do not alter the licensing terms of the project.
 
-Estruturalis is distributed under the GNU General Public License v3.0.
+Estruturalis is distributed under the APACHE-2.0.
